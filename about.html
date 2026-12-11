@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/about.css">
   <script src="js/site.js" defer></script>
+  <script src="js/about-space.js" defer></script>
 </head>
 <body class="page-about">
   <header class="site-header">
@@ -35,11 +36,52 @@
   </header>
 
   <main class="page-shell about-shell">
-    <p class="eyebrow">A LITTLE CONTEXT</p>
-    <section class="glass-panel page-intro" aria-labelledby="page-title">
-      <h1 id="page-title">About <span>me</span></h1>
-      <p>[WRITE: short intro about me]</p>
+    <section class="glass-panel about-intro" aria-labelledby="page-title">
+      <div class="about-intro-copy">
+        <p class="eyebrow">A LITTLE CONTEXT</p>
+        <h1 id="page-title">About <span>me</span></h1>
+        <p>[WRITE: short intro about me]</p>
+      </div>
+      <div class="about-space-art" aria-hidden="true">
+        <span class="about-space-orbit"><span class="about-space-satellite"></span></span>
+        <span class="about-space-halo"></span>
+        <span class="about-space-horizon"></span>
+      </div>
     </section>
+
+    <section class="about-game-placeholder" id="room-game" aria-labelledby="game-placeholder-title">
+      <div class="about-section-heading">
+        <p class="eyebrow">INTERACTIVE ROOM</p>
+        <h2 id="game-placeholder-title">A space to explore</h2>
+      </div>
+      <div class="game-placeholder-frame" role="img" aria-label="Reserved area for the room game">
+        <span class="game-placeholder-label" aria-hidden="true">ROOM GAME AREA</span>
+      </div>
+      <a class="button button-quiet skip-game-link" href="#about-sections">Skip the game, just read <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <div class="about-sections" id="about-sections" aria-label="About Eljan Hasanli">
+      <article class="glass-panel about-text-section" aria-labelledby="who-title">
+        <p class="section-number">01 <span> / ABOUT</span></p>
+        <h2 id="who-title">Who I am</h2>
+        <p>[WRITE: a full section about who I am.]</p>
+      </article>
+      <article class="glass-panel about-text-section" aria-labelledby="background-title">
+        <p class="section-number">02 <span> / BACKGROUND</span></p>
+        <h2 id="background-title">Background and abilities</h2>
+        <p>[WRITE: studies, skills, and robotics championships. Add only accurate teams, dates, and achievements.]</p>
+      </article>
+      <article class="glass-panel about-text-section" aria-labelledby="beyond-title">
+        <p class="section-number">03 <span> / BEYOND THE FIELD</span></p>
+        <h2 id="beyond-title">Beyond the field</h2>
+        <p>[WRITE: my football career and experiences with piano and singing.]</p>
+      </article>
+      <article class="glass-panel about-text-section" aria-labelledby="drives-title">
+        <p class="section-number">04 <span> / WHAT DRIVES ME</span></p>
+        <h2 id="drives-title">What drives me</h2>
+        <p>[WRITE: what drives me, including aerospace, physics, black holes, The Theory of Everything, and future goals.]</p>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">

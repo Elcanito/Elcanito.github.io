@@ -1,7 +1,241 @@
 .about-shell {
   align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(62px, 10vw, 128px);
+  padding-block: clamp(52px, 9vh, 100px);
 }
 
-.about-shell .page-intro {
+.about-intro {
+  display: grid;
+  width: 100%;
+  min-height: 340px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.62fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  padding: clamp(28px, 5vw, 58px);
+  border-radius: 5px 40px 5px 40px;
   border-top-color: rgb(157 202 255 / 45%);
+}
+
+.about-intro-copy {
+  max-width: 700px;
+}
+
+.about-intro h1 {
+  margin: 0 0 20px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(48px, 7vw, 82px);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.about-intro h1 span {
+  color: var(--violet-300);
+}
+
+.about-intro-copy > p:last-child {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-space-art {
+  position: relative;
+  display: grid;
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  justify-self: center;
+  place-items: center;
+  transform: scale(var(--space-scale, 1));
+  transition: transform 180ms linear;
+}
+
+.about-space-halo,
+.about-space-orbit,
+.about-space-horizon {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+
+.about-space-halo {
+  inset: 14%;
+  background: radial-gradient(circle, rgb(142 88 224 / 24%), rgb(118 66 184 / 8%) 47%, transparent 72%);
+  filter: blur(7px);
+}
+
+.about-space-orbit {
+  z-index: 1;
+  width: 96%;
+  height: 34%;
+  border: 1px solid rgb(232 188 255 / 80%);
+  box-shadow: 0 0 var(--space-glow, 18px) rgb(181 117 255 / 36%), inset 0 0 12px rgb(161 119 247 / 25%);
+  transform: rotate(var(--space-rotation, -24deg));
+  transition: transform 180ms linear, box-shadow 180ms linear;
+}
+
+.about-space-satellite {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue-300);
+  box-shadow: 0 0 13px rgb(157 202 255 / 90%);
+  transform: translateY(-50%);
+}
+
+.about-space-horizon {
+  z-index: 2;
+  width: 35%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 35% 31%, #241336, #08050f 64%);
+  box-shadow: 0 0 var(--space-glow, 18px) rgb(168 124 255 / 50%), 0 0 3px 2px rgb(236 196 255 / 78%);
+}
+
+.about-game-placeholder {
+  width: 100%;
+}
+
+.about-section-heading {
+  margin-bottom: 22px;
+}
+
+.about-section-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.about-section-heading h2 {
+  margin: 0;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 600;
+}
+
+.game-placeholder-frame {
+  position: relative;
+  display: grid;
+  min-height: clamp(220px, 34vw, 390px);
+  overflow: hidden;
+  place-items: center;
+  border: 1px dashed rgb(198 169 255 / 36%);
+  background:
+    radial-gradient(ellipse at 50% 50%, rgb(123 88 172 / 12%), transparent 58%),
+    linear-gradient(90deg, transparent 49.8%, rgb(198 169 255 / 7%) 50%, transparent 50.2%),
+    linear-gradient(transparent 49.8%, rgb(198 169 255 / 7%) 50%, transparent 50.2%),
+    rgb(18 12 30 / 34%);
+}
+
+.game-placeholder-frame::before,
+.game-placeholder-frame::after {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgb(198 169 255 / 58%);
+  border-style: solid;
+  content: "";
+}
+
+.game-placeholder-frame::before {
+  top: 14px;
+  left: 14px;
+  border-width: 1px 0 0 1px;
+}
+
+.game-placeholder-frame::after {
+  right: 14px;
+  bottom: 14px;
+  border-width: 0 1px 1px 0;
+}
+
+.game-placeholder-label {
+  padding: 10px 14px;
+  border: 1px solid rgb(198 169 255 / 22%);
+  background: rgb(16 9 28 / 72%);
+  color: var(--ink-500);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.skip-game-link {
+  margin-top: 18px;
+}
+
+.about-sections {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: 28px;
+}
+
+.about-text-section {
+  position: relative;
+  width: min(100%, 930px);
+  padding: clamp(26px, 4.5vw, 48px);
+  border-radius: 4px 30px 4px 30px;
+}
+
+.about-text-section:nth-child(even) {
+  justify-self: end;
+  border-top-color: rgb(240 163 222 / 38%);
+}
+
+.section-number {
+  margin: 0 0 16px;
+  color: var(--pink-300);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.section-number span {
+  color: var(--ink-500);
+}
+
+.about-text-section h2 {
+  margin: 0 0 16px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 600;
+}
+
+.about-text-section > p:last-child {
+  max-width: 66ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+@media (max-width: 640px) {
+  .about-shell {
+    gap: 64px;
+  }
+
+  .about-intro {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 30px;
+    border-radius: 4px 30px 4px 30px;
+  }
+
+  .about-space-art {
+    width: min(55vw, 180px);
+    margin-top: 10px;
+  }
+
+  .about-text-section:nth-child(even) {
+    justify-self: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-space-art,
+  .about-space-orbit {
+    transition: none;
+  }
 }
