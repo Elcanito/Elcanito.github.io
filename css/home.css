@@ -113,3 +113,302 @@
     transition: none;
   }
 }
+
+:root {
+  --home-header-height: 94px;
+}
+
+.page-home.scroll-sequence-ready .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  opacity: var(--scroll-nav-opacity, 1);
+}
+
+.home-sequence {
+  position: relative;
+}
+
+.page-home.scroll-sequence-ready .home-sequence {
+  height: 340svh;
+}
+
+.home-shell {
+  width: 100%;
+  max-width: none;
+  min-height: 620px;
+  margin: 0;
+  padding-inline: var(--page-gutter);
+  overflow: clip;
+}
+
+.page-home.scroll-sequence-ready .home-shell {
+  position: sticky;
+  top: var(--home-header-height);
+  flex: none;
+  height: calc(100svh - var(--home-header-height));
+  min-height: 0;
+  padding-block: 0;
+}
+
+.blackhole-stage {
+  transform: translate(calc(-50% + var(--scroll-x, 0px)), -50%) scale(var(--scene-scale, 1)) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  filter: blur(var(--scene-blur, 1px)) drop-shadow(0 0 46px rgb(143 75 235 / 14%));
+  will-change: transform, filter;
+}
+
+.home-intro {
+  animation: none;
+  opacity: var(--scroll-card-opacity, 1);
+  transform: translateY(var(--scroll-card-y, 0px));
+  will-change: opacity, transform;
+}
+
+.page-home.scroll-sequence-ready .site-footer {
+  position: fixed;
+  z-index: 18;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(0deg, rgb(16 9 28 / 82%), rgb(16 9 28 / 0%));
+  opacity: var(--scroll-footer-opacity, 1);
+}
+
+.page-home.scroll-sequence-ready .site-footer.is-released {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  opacity: 1;
+}
+
+.meteor-navigation {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+}
+
+.meteor-navigation.is-active {
+  pointer-events: auto;
+}
+
+.meteor {
+  position: absolute;
+  display: flex;
+  width: clamp(132px, 16vw, 190px);
+  min-height: 62px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+  overflow: hidden;
+  border: 1px solid rgb(205 178 255 / 38%);
+  border-radius: 999px;
+  background: rgb(27 18 42 / 83%);
+  box-shadow: 0 8px 26px rgb(6 3 15 / 32%), inset 0 0 20px rgb(168 124 255 / 5%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--ink-100);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--fly-x, 0px), var(--fly-y, 0px), 0) scale(var(--fly-scale, 0.76));
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  will-change: transform, opacity;
+}
+
+.meteor-navigation.is-active .meteor {
+  pointer-events: auto;
+}
+
+.meteor::after {
+  position: absolute;
+  top: 50%;
+  right: calc(100% - 2px);
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--meteor-color, var(--violet-300)));
+  content: "";
+  opacity: 0;
+  transform: rotate(-24deg);
+  transform-origin: right center;
+  transition: opacity 180ms ease;
+}
+
+.meteor:hover,
+.meteor:focus-visible {
+  border-color: var(--meteor-color, var(--violet-300));
+  background: rgb(43 29 65 / 94%);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--meteor-color, var(--violet-300)) 42%, transparent), 0 12px 32px rgb(6 3 15 / 38%);
+  translate: 0 -3px;
+}
+
+.meteor:hover::after,
+.meteor:focus-visible::after {
+  opacity: 0.9;
+}
+
+.meteor-planet {
+  position: relative;
+  flex: 0 0 17px;
+  width: 17px;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--meteor-color, var(--violet-300)) 72%, white);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, white 0%, var(--meteor-color, var(--violet-300)) 20%, rgb(91 55 142 / 80%) 72%);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--meteor-color, var(--violet-300)) 65%, transparent);
+}
+
+.meteor-planet::after {
+  position: absolute;
+  top: 6px;
+  left: -3px;
+  width: 22px;
+  height: 5px;
+  border: 1px solid color-mix(in srgb, var(--meteor-color, var(--violet-300)) 66%, transparent);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.meteor-arrow {
+  margin-left: auto;
+  color: var(--meteor-color, var(--violet-300));
+  font-size: 15px;
+}
+
+.meteor-home {
+  --meteor-color: #c6a9ff;
+  --fly-x: -95px;
+  --fly-y: -58px;
+  top: 31%;
+  left: 8%;
+}
+
+.meteor-about {
+  --meteor-color: #f0a3de;
+  --fly-x: -100px;
+  --fly-y: 62px;
+  top: 67%;
+  left: 8%;
+}
+
+.meteor-projects {
+  --meteor-color: #9dcaff;
+  --fly-x: 95px;
+  --fly-y: -58px;
+  top: 31%;
+  right: 8%;
+}
+
+.meteor-contact {
+  --meteor-color: #b6f0de;
+  --fly-x: 100px;
+  --fly-y: 62px;
+  top: 67%;
+  right: 8%;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --home-header-height: 76px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-home.scroll-sequence-ready .home-shell {
+    padding-block: 0;
+  }
+
+  .meteor {
+    gap: 9px;
+    min-height: 58px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .meteor-home,
+  .meteor-about {
+    left: 8%;
+  }
+
+  .meteor-projects,
+  .meteor-contact {
+    right: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home.scroll-sequence-ready .home-sequence {
+    height: auto;
+  }
+
+  .page-home.scroll-sequence-ready .home-shell {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: calc(100svh - var(--home-header-height));
+    padding-block: 54px;
+    overflow: visible;
+  }
+
+  .page-home.scroll-sequence-ready .site-header {
+    opacity: 1;
+  }
+
+  .page-home.scroll-sequence-ready .site-footer,
+  .page-home.scroll-sequence-ready .site-footer.is-released {
+    position: relative;
+    inset: auto;
+    transform: none;
+    background: transparent;
+    opacity: 1;
+  }
+
+  .blackhole-stage {
+    position: relative;
+    z-index: 0;
+    top: auto;
+    left: auto;
+    align-self: center;
+    width: min(100%, 520px);
+    margin: 0 auto -38px;
+    transform: none;
+    filter: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .home-intro {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .meteor-navigation {
+    position: relative;
+    inset: auto;
+    display: grid;
+    width: min(100%, 620px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 32px auto 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .meteor {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 58px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

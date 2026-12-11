@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/home.css">
   <script src="js/site.js" defer></script>
   <script src="js/blackhole.js" defer></script>
+  <script src="js/meteors.js" defer></script>
 </head>
 <body class="page-home">
   <header class="site-header">
@@ -35,18 +36,34 @@
     </nav>
   </header>
 
-  <main class="page-shell home-shell">
-    <div class="blackhole-stage" aria-hidden="true">
-      <canvas class="blackhole-canvas" id="blackhole-canvas"></canvas>
-    </div>
-    <section class="glass-panel home-intro" aria-labelledby="home-title">
-      <p class="eyebrow">PERSONAL PORTFOLIO <span aria-hidden="true">/</span> SITE 1101</p>
-      <h1 id="home-title">Eljan <span>Hasanli</span></h1>
-      <p class="intro-copy">[WRITE: short intro about me]</p>
-      <div class="intro-actions">
-        <a class="button button-primary" href="about.html">About me <span aria-hidden="true">↗</span></a>
-        <a class="button button-quiet" href="projects.html">My projects <span aria-hidden="true">↗</span></a>
+  <main class="home-sequence" id="home-sequence">
+    <section class="page-shell home-shell" aria-label="Home hero and portfolio navigation">
+      <div class="blackhole-stage" aria-hidden="true">
+        <canvas class="blackhole-canvas" id="blackhole-canvas"></canvas>
       </div>
+      <section class="glass-panel home-intro" aria-labelledby="home-title">
+        <p class="eyebrow">PERSONAL PORTFOLIO <span aria-hidden="true">/</span> SITE 1101</p>
+        <h1 id="home-title">Eljan <span>Hasanli</span></h1>
+        <p class="intro-copy">[WRITE: short intro about me]</p>
+        <div class="intro-actions">
+          <a class="button button-primary" href="about.html">About me <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="projects.html">My projects <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <nav class="meteor-navigation" aria-label="Explore the portfolio" aria-hidden="true" inert>
+        <a class="meteor meteor-home" href="index.html" tabindex="-1">
+          <span class="meteor-planet" aria-hidden="true"></span><span>Home</span><span class="meteor-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="meteor meteor-about" href="about.html" tabindex="-1">
+          <span class="meteor-planet" aria-hidden="true"></span><span>About me</span><span class="meteor-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="meteor meteor-projects" href="projects.html" tabindex="-1">
+          <span class="meteor-planet" aria-hidden="true"></span><span>Projects</span><span class="meteor-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="meteor meteor-contact" href="contact.html" tabindex="-1">
+          <span class="meteor-planet" aria-hidden="true"></span><span>Contact</span><span class="meteor-arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
     </section>
   </main>
 
