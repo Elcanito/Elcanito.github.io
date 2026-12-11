@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/about.css">
   <script src="js/site.js" defer></script>
   <script src="js/about-space.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body class="page-about">
   <header class="site-header">
@@ -49,13 +50,19 @@
       </div>
     </section>
 
-    <section class="about-game-placeholder" id="room-game" aria-labelledby="game-placeholder-title">
+    <section class="about-game" id="room-game" aria-labelledby="game-title">
       <div class="about-section-heading">
         <p class="eyebrow">INTERACTIVE ROOM</p>
-        <h2 id="game-placeholder-title">A space to explore</h2>
+        <h2 id="game-title">A space to explore</h2>
       </div>
-      <div class="game-placeholder-frame" role="img" aria-label="Reserved area for the room game">
-        <span class="game-placeholder-label" aria-hidden="true">ROOM GAME AREA</span>
+      <div class="game-canvas-frame">
+        <canvas id="room-canvas" width="320" height="224" tabindex="0" aria-label="Pixel-art room. Use the arrow keys or W A S D to move."></canvas>
+      </div>
+      <div class="game-controls" role="group" aria-label="Room movement controls">
+        <button class="game-direction game-up" type="button" data-direction="up" aria-label="Move up">↑</button>
+        <button class="game-direction game-left" type="button" data-direction="left" aria-label="Move left">←</button>
+        <button class="game-direction game-down" type="button" data-direction="down" aria-label="Move down">↓</button>
+        <button class="game-direction game-right" type="button" data-direction="right" aria-label="Move right">→</button>
       </div>
       <a class="button button-quiet skip-game-link" href="#about-sections">Skip the game, just read <span aria-hidden="true">↓</span></a>
     </section>
