@@ -1,7 +1,295 @@
 .projects-shell {
   align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  padding-block: clamp(52px, 9vh, 100px);
 }
 
-.projects-shell .page-intro {
-  border-top-color: rgb(240 163 222 / 45%);
+.projects-heading {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.projects-heading h1 {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.projects-heading > p:last-child {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.projects-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  overflow: hidden;
+  border: var(--panel-border);
+  border-radius: 4px 26px 4px 26px;
+  background: var(--panel-fill);
+  box-shadow: var(--panel-glow);
+  color: var(--ink-100);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: rgb(216 183 255 / 72%);
+  box-shadow: 0 16px 54px rgb(5 2 14 / 42%), 0 0 28px rgb(169 111 242 / 24%);
+  transform: translateY(-3px);
+}
+
+.project-image,
+.project-dialog-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #171126;
+}
+
+.project-image {
+  aspect-ratio: 16 / 9;
+}
+
+.project-image::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgb(13 9 22 / 24%));
+  content: "";
+  pointer-events: none;
+}
+
+.project-image img,
+.project-dialog-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-image img {
+  transition: transform 320ms ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.035);
+}
+
+.project-card-copy {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: clamp(17px, 2.5vw, 24px);
+}
+
+.project-card-top {
+  display: flex;
+  min-height: 22px;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-planet {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+  border: 1px solid rgb(236 211 255 / 80%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #fff0ff 0 10%, #bb8ddd 28%, #51437f 76%);
+  box-shadow: 0 0 10px rgb(195 140 255 / 45%);
+}
+
+.project-planet::after {
+  position: absolute;
+  top: 5px;
+  left: -4px;
+  width: 21px;
+  height: 5px;
+  border: 1px solid rgb(213 185 255 / 74%);
+  border-radius: 50%;
+  content: "";
+  transform: rotate(-24deg);
+}
+
+.project-tag {
+  color: var(--pink-300);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.project-title {
+  display: block;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(19px, 2.5vw, 25px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.project-summary {
+  display: block;
+  color: var(--ink-300);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.project-dialog {
+  width: min(920px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  color: var(--ink-100);
+}
+
+.project-dialog::backdrop {
+  background: rgb(5 3 12 / 78%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.project-dialog-content {
+  position: relative;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  border: 1px solid rgb(198 169 255 / 40%);
+  border-radius: 5px 30px 5px 30px;
+  background: rgb(25 17 39 / 98%);
+  box-shadow: 0 22px 80px rgb(0 0 0 / 52%), 0 0 38px rgb(169 111 242 / 20%);
+}
+
+.project-dialog-image {
+  width: 100%;
+  aspect-ratio: 16 / 8;
+}
+
+.project-dialog-copy {
+  padding: clamp(22px, 5vw, 42px);
+}
+
+.project-dialog-copy .eyebrow {
+  margin-bottom: 10px;
+}
+
+.project-dialog-copy h2 {
+  margin: 0 0 14px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 600;
+}
+
+.project-dialog-copy > p:last-child {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.project-dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(231 208 255 / 55%);
+  border-radius: 50%;
+  background: rgb(20 13 31 / 88%);
+  color: var(--ink-100);
+  cursor: pointer;
+  font: 400 26px/1 "DM Sans", sans-serif;
+}
+
+.project-dialog-video {
+  padding: 0 clamp(22px, 5vw, 42px) clamp(22px, 5vw, 42px);
+}
+
+.project-dialog-video[hidden] {
+  display: none;
+}
+
+.project-dialog-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgb(198 169 255 / 26%);
+  background: #0c0815;
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .project-card {
+    grid-template-columns: 39% minmax(0, 1fr);
+    grid-template-rows: auto;
+    border-radius: 4px 20px 4px 20px;
+  }
+
+  .project-image {
+    min-height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .project-card-copy {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .project-title {
+    font-size: 18px;
+  }
+
+  .project-summary {
+    font-size: 12px;
+  }
+
+  .project-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100% - 20px);
+  }
+
+  .project-dialog-content {
+    max-height: calc(100dvh - 20px);
+    border-radius: 4px 22px 4px 22px;
+  }
+
+  .project-dialog-image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-image img {
+    transition: none;
+  }
 }

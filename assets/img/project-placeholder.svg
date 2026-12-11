@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-labelledby="title">
+  <title id="title">Project preview placeholder</title>
+  <defs>
+    <linearGradient id="space" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#171126"/>
+      <stop offset=".55" stop-color="#25203d"/>
+      <stop offset="1" stop-color="#101b2e"/>
+    </linearGradient>
+    <radialGradient id="planet" cx=".34" cy=".28" r=".78">
+      <stop stop-color="#ecc0ed"/>
+      <stop offset=".34" stop-color="#a577c8"/>
+      <stop offset="1" stop-color="#4d4978"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="0" x2="1">
+      <stop stop-color="#80c7e9" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#d5b7f4"/>
+      <stop offset="1" stop-color="#f0a3de" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#c6a9ff" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <path fill="url(#space)" d="M0 0h720v405H0z"/>
+  <path fill="url(#grid)" d="M0 0h720v405H0z"/>
+  <g fill="#f7edff">
+    <circle cx="84" cy="73" r="2" opacity=".8"/>
+    <circle cx="160" cy="298" r="1.5" opacity=".7"/>
+    <circle cx="592" cy="86" r="2" opacity=".65"/>
+    <circle cx="644" cy="306" r="1.5" opacity=".9"/>
+    <circle cx="518" cy="338" r="1" opacity=".6"/>
+    <circle cx="242" cy="104" r="1" opacity=".7"/>
+  </g>
+  <ellipse cx="366" cy="208" rx="221" ry="70" fill="none" stroke="url(#orbit)" stroke-width="2" transform="rotate(-17 366 208)"/>
+  <ellipse cx="366" cy="208" rx="196" ry="53" fill="none" stroke="#b6a2e8" stroke-opacity=".2" transform="rotate(12 366 208)"/>
+  <circle cx="365" cy="202" r="68" fill="url(#planet)"/>
+  <path d="M310 222c37 15 79 15 110-2-9 31-31 50-57 50-27 0-46-17-53-48Z" fill="#44345e" opacity=".72"/>
+  <path d="M328 153c18-14 40-20 62-16" fill="none" stroke="#f4dff5" stroke-opacity=".72" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="537" cy="131" r="12" fill="#a8d7f0"/>
+  <ellipse cx="537" cy="131" rx="24" ry="8" fill="none" stroke="#b9def0" stroke-opacity=".72" transform="rotate(-24 537 131)"/>
+  <path d="M54 350h150" stroke="#d7c2ef" stroke-opacity=".32"/>
+</svg>
