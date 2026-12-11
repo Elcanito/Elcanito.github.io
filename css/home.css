@@ -1,15 +1,40 @@
 .home-shell {
   position: relative;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  min-height: 550px;
+  min-height: 620px;
+  isolation: isolate;
+}
+
+.blackhole-stage {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 65%;
+  width: min(68vw, 710px);
+  aspect-ratio: 1.28;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transform-style: preserve-3d;
+  transition: filter 500ms ease;
+  filter: blur(1px) drop-shadow(0 0 46px rgb(143 75 235 / 14%));
+}
+
+.blackhole-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .home-intro {
-  width: min(100%, 690px);
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  width: min(100%, 620px);
   padding: clamp(30px, 6vw, 68px);
   border-radius: 5px 46px 5px 46px;
   animation: intro-arrive 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  background: rgb(25 17 39 / 76%);
 }
 
 .home-intro .eyebrow {
@@ -63,7 +88,28 @@
 }
 
 @media (max-width: 560px) {
+  .home-shell {
+    min-height: 590px;
+    padding-block: 34px 58px;
+  }
+
+  .blackhole-stage {
+    top: 26%;
+    left: 50%;
+    width: min(100vw, 470px);
+    opacity: 0.82;
+  }
+
   .home-intro {
+    align-self: center;
     border-radius: 4px 30px 4px 30px;
+    background: rgb(25 17 39 / 84%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blackhole-stage {
+    transform: translate(-50%, -50%);
+    transition: none;
   }
 }
