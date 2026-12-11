@@ -5,11 +5,23 @@
   const playButton = document.querySelector("#game-play");
   const exitButton = document.querySelector("#game-exit");
   const startOverlay = document.querySelector("#game-start-overlay");
+  const interactionPrompt = document.querySelector("#game-object-prompt");
+  const interactButton = document.querySelector("#game-interact");
+  const closeupOverlay = document.querySelector("#game-closeup");
+  const closeupCanvas = document.querySelector("#closeup-canvas");
+  const closeupCloseButton = document.querySelector("#closeup-close");
+  const closeupPartLabel = document.querySelector("#closeup-part-label");
+  const closeupTitle = document.querySelector("#closeup-title");
+  const closeupText = document.querySelector("#closeup-text");
+  const celebration = document.querySelector("#game-celebration");
+  const progressItems = [...document.querySelectorAll(".game-progress-item")];
   if (!canvas || !section || !frameElement || !playButton || !exitButton || !startOverlay) return;
 
   const context = canvas.getContext("2d");
-  if (!context) return;
+  const closeupContext = closeupCanvas?.getContext("2d");
+  if (!context || !closeupCanvas || !closeupContext || !interactionPrompt || !interactButton || !closeupOverlay || !closeupCloseButton || !celebration) return;
 
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   const width = 320;
   const height = 224;
   const heldDirections = new Set();
@@ -22,11 +34,74 @@
   const collisionBoxes = [
     { x: 22, y: 94, width: 54, height: 32 },
     { x: 98, y: 43, width: 72, height: 29 },
-    { x: 225, y: 47, width: 79, height: 108 },
+    { x: 282, y: 48, width: 15, height: 14 },
+    { x: 246, y: 88, width: 7, height: 34 },
     { x: 20, y: 139, width: 25, height: 26 },
     { x: 169, y: 145, width: 90, height: 51 },
     { x: 144, y: 163, width: 20, height: 20 },
     { x: 261, y: 184, width: 23, height: 18 },
+  ];
+  const interactableObjects = [
+    {
+      id: "mirror",
+      part: "who",
+      title: "Who I am",
+      label: "PART 1 / WHO I AM",
+      text: "[WRITE: short text for who I am.]",
+      type: "mirror",
+      x: 59,
+      y: 22,
+      range: 37,
+      bounds: { left: 36, top: 4, right: 83, bottom: 29 },
+    },
+    {
+      id: "chest",
+      part: "abilities",
+      title: "Background and abilities",
+      label: "PART 2 / BACKGROUND",
+      text: "[WRITE: short text for background and abilities.]",
+      type: "chest",
+      x: 49,
+      y: 110,
+      range: 42,
+      bounds: { left: 19, top: 91, right: 81, bottom: 132 },
+    },
+    {
+      id: "piano",
+      part: "beyond",
+      title: "Beyond the field",
+      label: "PART 3 / BEYOND THE FIELD",
+      text: "[WRITE: short text for the piano.]",
+      type: "piano",
+      x: 250,
+      y: 140,
+      range: 32,
+      bounds: { left: 168, top: 130, right: 258, bottom: 197 },
+    },
+    {
+      id: "football",
+      part: "beyond",
+      title: "Beyond the field",
+      label: "PART 3 / BEYOND THE FIELD",
+      text: "[WRITE: short text for the football.]",
+      type: "football",
+      x: 272,
+      y: 193,
+      range: 37,
+      bounds: { left: 255, top: 180, right: 289, bottom: 207 },
+    },
+    {
+      id: "telescope",
+      part: "drive",
+      title: "What drives me",
+      label: "PART 4 / WHAT DRIVES ME",
+      text: "[WRITE: short text for what drives me.]",
+      type: "telescope",
+      x: 286,
+      y: 140,
+      range: 40,
+      bounds: { left: 225, top: 45, right: 305, bottom: 154 },
+    },
   ];
   const player = {
     x: 157,
@@ -39,24 +114,25 @@
     moving: false,
   };
   const sprite = new Image();
-  const alternateSpriteSources = ["assets/img/Elcan.png.png"];
-  let alternateSpriteIndex = 0;
   let hasSprite = false;
   let gameMode = false;
+  let activeCloseup = null;
+  let nearbyObject = null;
   let frameId = 0;
   let previousTime = 0;
   let savedPageState = null;
+  let closeupCloseTimer = 0;
+  let celebrationTimer = 0;
+  let blackholeRotation = 0;
+  let celebrationShown = false;
+  const visitedParts = new Set();
+  const mobileViewport = window.matchMedia("(max-width: 720px)");
 
   sprite.addEventListener("load", () => {
     hasSprite = true;
     drawRoom();
   });
   sprite.addEventListener("error", () => {
-    if (alternateSpriteIndex < alternateSpriteSources.length) {
-      sprite.src = alternateSpriteSources[alternateSpriteIndex];
-      alternateSpriteIndex += 1;
-      return;
-    }
     hasSprite = false;
     drawRoom();
   });
@@ -297,6 +373,291 @@
     drawTelescope();
   }
 
+  function drawNearbyHighlight() {
+    if (!nearbyObject || !gameMode || activeCloseup) return;
+
+    const object = nearbyObject;
+    const glow = context.createRadialGradient(object.x, object.y, 3, object.x, object.y, 38);
+    glow.addColorStop(0, "rgba(209, 157, 255, 0.24)");
+    glow.addColorStop(0.55, "rgba(174, 117, 244, 0.11)");
+    glow.addColorStop(1, "rgba(174, 117, 244, 0)");
+    context.fillStyle = glow;
+    context.fillRect(object.x - 38, object.y - 38, 76, 76);
+    context.strokeStyle = "rgba(222, 188, 255, 0.5)";
+    context.lineWidth = 1;
+    context.strokeRect(object.bounds.left, object.bounds.top, object.bounds.right - object.bounds.left, object.bounds.bottom - object.bounds.top);
+  }
+
+  function closeFill(left, top, rectWidth, rectHeight, color) {
+    closeupContext.fillStyle = color;
+    closeupContext.fillRect(left, top, rectWidth, rectHeight);
+  }
+
+  function drawCloseupBackdrop(tint = "#17112a") {
+    const backdrop = closeupContext.createLinearGradient(0, 0, 0, closeupCanvas.height);
+    backdrop.addColorStop(0, "#0c0b1a");
+    backdrop.addColorStop(0.62, tint);
+    backdrop.addColorStop(1, "#24192d");
+    closeupContext.fillStyle = backdrop;
+    closeupContext.fillRect(0, 0, closeupCanvas.width, closeupCanvas.height);
+
+    const stars = [
+      [34, 36], [88, 82], [133, 29], [194, 66], [261, 32],
+      [324, 76], [374, 28], [438, 62], [56, 156], [410, 174],
+    ];
+    stars.forEach(([starX, starY], index) => {
+      closeFill(starX, starY, index % 3 === 0 ? 3 : 2, index % 3 === 0 ? 3 : 2, index % 2 ? "#c2bbf2" : "#f4dff5");
+    });
+  }
+
+  function drawMirrorCloseup() {
+    drawCloseupBackdrop("#29203d");
+    closeFill(91, 24, 298, 190, "#674763");
+    closeFill(101, 34, 278, 170, "#c58bb2");
+    closeFill(112, 45, 256, 148, "#222744");
+    closeFill(126, 59, 104, 119, "#8293bc");
+    closeFill(239, 59, 115, 119, "#4e5980");
+    closeFill(126, 59, 8, 8, "#f1d9ee");
+    closeFill(112, 194, 256, 7, "#48334c");
+
+    if (hasSprite && sprite.complete && sprite.naturalWidth) {
+      const characterHeight = 126;
+      const characterWidth = characterHeight * sprite.naturalWidth / sprite.naturalHeight;
+      closeupContext.save();
+      closeupContext.globalAlpha = 0.92;
+      closeupContext.imageSmoothingEnabled = false;
+      closeupContext.drawImage(sprite, 205 - characterWidth / 2, 189 - characterHeight, characterWidth, characterHeight);
+      closeupContext.restore();
+    } else {
+      closeFill(207, 91, 66, 54, "#d9a482");
+      closeFill(201, 82, 78, 20, "#35233e");
+      closeFill(198, 139, 84, 55, "#77538d");
+      closeFill(220, 111, 6, 6, "#35243d");
+      closeFill(248, 111, 6, 6, "#35243d");
+    }
+  }
+
+  function drawChestCloseup() {
+    drawCloseupBackdrop("#382038");
+    closeFill(70, 190, 340, 16, "#291b31");
+    closeFill(107, 124, 266, 76, "#8a4d60");
+    closeFill(91, 101, 298, 28, "#c0827f");
+    closeFill(105, 107, 270, 11, "#e0a193");
+    closeFill(116, 145, 248, 9, "#493247");
+    closeFill(127, 174, 15, 24, "#e2b27a");
+    closeFill(338, 174, 15, 24, "#e2b27a");
+    closeFill(210, 141, 60, 38, "#e5c27e");
+    closeFill(221, 130, 38, 18, "#f2d89a");
+    closeFill(223, 112, 34, 28, "#655277");
+    closeFill(228, 119, 8, 7, "#9fe4f1");
+    closeFill(245, 119, 8, 7, "#9fe4f1");
+    closeFill(236, 130, 10, 4, "#39283f");
+    closeFill(231, 141, 5, 14, "#cfad74");
+    closeFill(244, 141, 5, 14, "#cfad74");
+    closeFill(202, 180, 77, 5, "#f2dbab");
+  }
+
+  function drawPianoCloseup() {
+    drawCloseupBackdrop("#31213a");
+    closeFill(0, 177, 480, 63, "#483146");
+    closeFill(27, 55, 426, 150, "#c3a2a3");
+    closeFill(37, 65, 406, 122, "#e9d8c8");
+    closeFill(37, 65, 406, 8, "#f4e7d8");
+    for (let key = 0; key < 14; key += 1) {
+      const keyX = 39 + key * 29;
+      closeFill(keyX, 75, 2, 110, "#90768e");
+      if (key < 13 && key % 7 !== 2 && key % 7 !== 6) closeFill(keyX + 18, 74, 12, 59, "#34283d");
+    }
+    closeFill(37, 186, 406, 5, "#9e7d8c");
+    closeFill(60, 34, 275, 7, "#d2b6b4");
+  }
+
+  function drawFootballCloseup() {
+    drawCloseupBackdrop("#1b2439");
+    const ballShadow = closeupContext.createRadialGradient(241, 183, 15, 241, 183, 160);
+    ballShadow.addColorStop(0, "rgba(9, 7, 18, 0.8)");
+    ballShadow.addColorStop(1, "rgba(9, 7, 18, 0)");
+    closeupContext.fillStyle = ballShadow;
+    closeupContext.fillRect(80, 46, 320, 190);
+    closeupContext.fillStyle = "#e8e0d9";
+    closeupContext.beginPath();
+    closeupContext.arc(240, 119, 83, 0, Math.PI * 2);
+    closeupContext.fill();
+    closeupContext.fillStyle = "#45374e";
+    closeupContext.beginPath();
+    closeupContext.moveTo(240, 73);
+    closeupContext.lineTo(269, 94);
+    closeupContext.lineTo(258, 126);
+    closeupContext.lineTo(222, 126);
+    closeupContext.lineTo(211, 94);
+    closeupContext.closePath();
+    closeupContext.fill();
+    [[185, 87], [295, 88], [188, 151], [292, 152], [240, 190]].forEach(([patchX, patchY]) => {
+      closeupContext.beginPath();
+      closeupContext.arc(patchX, patchY, 15, 0, Math.PI * 2);
+      closeupContext.fill();
+    });
+    closeFill(159, 89, 15, 3, "#b3a5b2");
+    closeFill(307, 135, 14, 3, "#b3a5b2");
+  }
+
+  function drawTelescopeCloseup() {
+    drawCloseupBackdrop("#101a37");
+    const nebula = closeupContext.createRadialGradient(242, 122, 8, 242, 122, 210);
+    nebula.addColorStop(0, "rgba(158, 94, 238, 0.2)");
+    nebula.addColorStop(0.5, "rgba(94, 70, 176, 0.1)");
+    nebula.addColorStop(1, "rgba(21, 29, 68, 0)");
+    closeupContext.fillStyle = nebula;
+    closeupContext.fillRect(20, 0, 440, 240);
+    closeupContext.save();
+    closeupContext.translate(242, 120);
+    closeupContext.rotate(blackholeRotation);
+    closeupContext.scale(1, 0.28);
+    const disk = closeupContext.createRadialGradient(0, 0, 28, 0, 0, 126);
+    disk.addColorStop(0, "rgba(30, 12, 52, 0)");
+    disk.addColorStop(0.54, "rgba(142, 79, 226, 0.25)");
+    disk.addColorStop(0.62, "rgba(241, 156, 255, 0.95)");
+    disk.addColorStop(0.7, "rgba(115, 195, 255, 0.88)");
+    disk.addColorStop(0.79, "rgba(142, 79, 226, 0.35)");
+    disk.addColorStop(1, "rgba(142, 79, 226, 0)");
+    closeupContext.fillStyle = disk;
+    closeupContext.shadowColor = "rgba(194, 120, 255, 0.9)";
+    closeupContext.shadowBlur = 20;
+    closeupContext.beginPath();
+    closeupContext.arc(0, 0, 126, 0, Math.PI * 2);
+    closeupContext.fill();
+    closeupContext.restore();
+    const horizon = closeupContext.createRadialGradient(242, 120, 16, 242, 120, 57);
+    horizon.addColorStop(0, "#03030a");
+    horizon.addColorStop(0.82, "#070611");
+    horizon.addColorStop(1, "rgba(10, 7, 20, 0)");
+    closeupContext.fillStyle = horizon;
+    closeupContext.beginPath();
+    closeupContext.arc(242, 120, 57, 0, Math.PI * 2);
+    closeupContext.fill();
+  }
+
+  function drawCloseup(object) {
+    if (object.type === "mirror") drawMirrorCloseup();
+    else if (object.type === "chest") drawChestCloseup();
+    else if (object.type === "piano") drawPianoCloseup();
+    else if (object.type === "football") drawFootballCloseup();
+    else if (object.type === "telescope") drawTelescopeCloseup();
+  }
+
+  function getNearbyObject() {
+    if (!gameMode || activeCloseup) return null;
+
+    let nearestObject = null;
+    let nearestDistance = Infinity;
+    interactableObjects.forEach((object) => {
+      const distance = Math.hypot(player.x - object.x, player.y - object.y);
+      if (distance <= object.range && distance < nearestDistance) {
+        nearestObject = object;
+        nearestDistance = distance;
+      }
+    });
+    return nearestObject;
+  }
+
+  function updateInteractionPrompt() {
+    const object = nearbyObject;
+    const isNearObject = gameMode && !activeCloseup && Boolean(object);
+    interactionPrompt.hidden = !isNearObject || mobileViewport.matches;
+    interactButton.hidden = !isNearObject || !mobileViewport.matches;
+
+    if (!isNearObject || !object) {
+      interactButton.setAttribute("aria-label", "Interact with nearby object");
+      return;
+    }
+
+    interactionPrompt.setAttribute("aria-label", `Press E to interact with ${object.id}`);
+    interactButton.setAttribute("aria-label", `Interact with ${object.id}`);
+
+    const frameBounds = frameElement.getBoundingClientRect();
+    const canvasBounds = canvas.getBoundingClientRect();
+    const scaleX = canvasBounds.width / width;
+    const scaleY = canvasBounds.height / height;
+    interactionPrompt.style.left = `${canvasBounds.left - frameBounds.left + object.x * scaleX}px`;
+    interactionPrompt.style.top = `${canvasBounds.top - frameBounds.top + object.y * scaleY}px`;
+  }
+
+  function updateProgress(part) {
+    visitedParts.add(part);
+    progressItems.forEach((item) => {
+      item.classList.toggle("is-visited", visitedParts.has(item.dataset.progress));
+    });
+  }
+
+  function showCelebration() {
+    if (celebrationShown || visitedParts.size < 4) return;
+    celebrationShown = true;
+    celebration.hidden = false;
+    window.clearTimeout(celebrationTimer);
+    celebrationTimer = window.setTimeout(() => {
+      celebration.hidden = true;
+    }, 4200);
+  }
+
+  function openCloseup(object) {
+    if (!gameMode || activeCloseup || !object) return;
+
+    window.clearTimeout(closeupCloseTimer);
+    heldDirections.clear();
+    player.moving = false;
+    activeCloseup = object;
+    updateProgress(object.part);
+    closeupPartLabel.textContent = object.label;
+    closeupTitle.textContent = object.title;
+    closeupText.textContent = object.text;
+    closeupOverlay.hidden = false;
+    closeupOverlay.classList.remove("is-closing");
+    drawCloseup(object);
+    window.requestAnimationFrame(() => closeupOverlay.classList.add("is-visible"));
+    closeupCloseButton.focus({ preventScroll: true });
+    updateInteractionPrompt();
+  }
+
+  function closeCloseup() {
+    if (!activeCloseup || closeupOverlay.classList.contains("is-closing")) return;
+
+    closeupOverlay.classList.add("is-closing");
+    closeupOverlay.classList.remove("is-visible");
+    heldDirections.clear();
+    closeupCloseTimer = window.setTimeout(() => {
+      activeCloseup = null;
+      closeupOverlay.classList.remove("is-closing");
+      closeupOverlay.hidden = true;
+      nearbyObject = getNearbyObject();
+      updateInteractionPrompt();
+      drawRoom();
+      if (gameMode) canvas.focus({ preventScroll: true });
+      showCelebration();
+    }, 340);
+  }
+
+  function activateNearbyObject() {
+    if (nearbyObject) openCloseup(nearbyObject);
+  }
+
+  function handleCanvasClick(event) {
+    if (!gameMode || activeCloseup) return;
+
+    const bounds = canvas.getBoundingClientRect();
+    const clickX = (event.clientX - bounds.left) / bounds.width * width;
+    const clickY = (event.clientY - bounds.top) / bounds.height * height;
+    const clickedObjects = interactableObjects
+      .filter((object) => clickX >= object.bounds.left
+        && clickX <= object.bounds.right
+        && clickY >= object.bounds.top
+        && clickY <= object.bounds.bottom)
+      .map((object) => ({ object, distance: Math.hypot(player.x - object.x, player.y - object.y) }))
+      .filter(({ object, distance }) => distance <= object.range)
+      .sort((first, second) => first.distance - second.distance);
+
+    if (clickedObjects.length) openCloseup(clickedObjects[0].object);
+  }
+
   function drawFallbackPlayer(bounce, squash) {
     const displayScale = canvas.getBoundingClientRect().width / width;
     const characterScale = 56 / displayScale / 36;
@@ -351,6 +712,7 @@
     drawFloor();
     drawWindow();
     drawDecor();
+    drawNearbyHighlight();
     drawPlayer();
     context.restore();
     context.setTransform(1, 0, 0, 1, 0, 0);
@@ -370,6 +732,11 @@
   }
 
   function movePlayer(delta) {
+    if (activeCloseup) {
+      player.moving = false;
+      return;
+    }
+
     const horizontal = Number(heldDirections.has("right")) - Number(heldDirections.has("left"));
     const vertical = Number(heldDirections.has("down")) - Number(heldDirections.has("up"));
 
@@ -408,10 +775,16 @@
     if (!gameMode) return;
 
     if (timestamp - previousTime >= 1000 / 30) {
-      const delta = previousTime ? Math.min((timestamp - previousTime) / 1000, 0.05) : 0;
+      const delta = previousTime ? Math.min((timestamp - previousTime) / 1000, 0.1) : 0;
       previousTime = timestamp;
       movePlayer(delta);
+      nearbyObject = getNearbyObject();
+      updateInteractionPrompt();
       drawRoom();
+      if (activeCloseup) {
+        if (activeCloseup.type === "telescope" && !motionPreference.matches) blackholeRotation += delta * 0.65;
+        drawCloseup(activeCloseup);
+      }
     }
 
     frameId = window.requestAnimationFrame(gameLoop);
@@ -476,6 +849,8 @@
     canvas.setAttribute("aria-label", "Pixel-art room. Game active. Use WASD or arrow keys to move; press Escape to exit.");
     canvas.focus({ preventScroll: true });
     previousTime = 0;
+    nearbyObject = getNearbyObject();
+    updateInteractionPrompt();
     frameId = window.requestAnimationFrame(gameLoop);
   }
 
@@ -484,10 +859,19 @@
     gameMode = false;
     heldDirections.clear();
     player.moving = false;
+    activeCloseup = null;
+    nearbyObject = null;
     previousTime = 0;
     if (frameId) window.cancelAnimationFrame(frameId);
     frameId = 0;
+    window.clearTimeout(closeupCloseTimer);
+    window.clearTimeout(celebrationTimer);
     drawRoom();
+    interactionPrompt.hidden = true;
+    interactButton.hidden = true;
+    closeupOverlay.hidden = true;
+    closeupOverlay.classList.remove("is-visible", "is-closing");
+    celebration.hidden = true;
     exitButton.hidden = true;
     startOverlay.hidden = false;
     frameElement.classList.remove("is-playing");
@@ -497,13 +881,21 @@
   }
 
   function blockGameAreaScroll(event) {
-    if (gameMode) event.preventDefault();
+    if (gameMode && !event.target.closest(".game-closeup-card")) event.preventDefault();
   }
 
   playButton.addEventListener("click", startGame);
   exitButton.addEventListener("click", exitGame);
+  closeupCloseButton.addEventListener("click", closeCloseup);
+  interactButton.addEventListener("click", activateNearbyObject);
+  canvas.addEventListener("click", handleCanvasClick);
+  closeupOverlay.addEventListener("click", (event) => {
+    if (event.target === closeupOverlay) closeCloseup();
+  });
   section.addEventListener("wheel", blockGameAreaScroll, { passive: false });
   section.addEventListener("touchmove", blockGameAreaScroll, { passive: false });
+  mobileViewport.addEventListener("change", updateInteractionPrompt);
+  window.addEventListener("resize", updateInteractionPrompt, { passive: true });
 
   document.querySelector(".skip-game-link")?.addEventListener("click", () => {
     if (gameMode) exitGame();
@@ -511,6 +903,20 @@
 
   window.addEventListener("keydown", (event) => {
     if (!gameMode) return;
+
+    if (activeCloseup) {
+      if (event.code === "Escape") {
+        event.preventDefault();
+        closeCloseup();
+      } else if (event.code === "Tab") {
+        event.preventDefault();
+        closeupCloseButton.focus({ preventScroll: true });
+      } else if (event.code === "Space" || event.code === "KeyE" || directionCodes.has(event.code)) {
+        event.preventDefault();
+      }
+      return;
+    }
+
     if (event.code === "Escape") {
       event.preventDefault();
       exitGame();
@@ -518,6 +924,11 @@
     }
 
     if (event.code === "Space" || directionCodes.has(event.code)) event.preventDefault();
+    if (event.code === "KeyE") {
+      event.preventDefault();
+      if (!event.repeat) activateNearbyObject();
+      return;
+    }
     const direction = directionCodes.get(event.code);
     if (!direction) return;
     heldDirections.add(direction);

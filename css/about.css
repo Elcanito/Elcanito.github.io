@@ -336,4 +336,216 @@
     grid-column: 3;
     grid-row: 2;
   }
+
+  .game-canvas-frame.is-playing .game-interact-button:not([hidden]) {
+    display: grid;
+  }
+}
+
+.game-object-prompt {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 1px solid rgb(212 188 255 / 54%);
+  border-radius: 2px 12px 2px 12px;
+  background: rgb(20 13 31 / 94%);
+  box-shadow: 0 0 24px rgb(172 114 255 / 26%);
+  color: var(--ink-100);
+  font-size: 12px;
+  font-weight: 700;
+  pointer-events: none;
+  transform: translate(-50%, -125%);
+}
+
+.game-object-prompt[hidden],
+.game-interact-button[hidden],
+.game-closeup-overlay[hidden],
+.game-celebration[hidden] {
+  display: none;
+}
+
+.game-interact-button {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  right: 12px;
+  bottom: 60px;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(229 199 255 / 76%);
+  border-radius: 50%;
+  background: rgb(43 29 65 / 94%);
+  box-shadow: 0 0 24px rgb(172 114 255 / 32%);
+  color: var(--ink-100);
+  font: 600 11px/1 "DM Sans", sans-serif;
+  touch-action: manipulation;
+}
+
+.game-closeup-overlay {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vw, 28px);
+  overflow: hidden;
+  background: rgb(8 5 15 / 82%);
+  opacity: 0;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  transition: opacity 320ms ease;
+}
+
+.game-closeup-overlay.is-visible {
+  opacity: 1;
+}
+
+.game-closeup-card {
+  position: relative;
+  width: min(100%, 720px);
+  max-height: 100%;
+  overflow: auto;
+  border-radius: 5px 28px 5px 28px;
+  box-shadow: 0 18px 70px rgb(0 0 0 / 48%), 0 0 36px rgb(160 104 231 / 18%);
+  opacity: 0;
+  transform: scale(0.9) translateY(14px);
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.game-closeup-overlay.is-visible .game-closeup-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.game-closeup-close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(229 199 255 / 50%);
+  border-radius: 50%;
+  background: rgb(19 13 31 / 86%);
+  color: var(--ink-100);
+  cursor: pointer;
+  font: 400 26px/1 "DM Sans", sans-serif;
+}
+
+.game-closeup-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background: #100b18;
+  image-rendering: pixelated;
+}
+
+.game-closeup-copy {
+  padding: clamp(22px, 5vw, 42px);
+}
+
+.game-closeup-copy .eyebrow {
+  margin-bottom: 10px;
+}
+
+.game-closeup-copy h3 {
+  margin: 0 0 12px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 600;
+}
+
+.game-closeup-copy > p:last-child {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.game-celebration {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 420px);
+  padding: 18px 22px;
+  border: 1px solid rgb(213 184 255 / 58%);
+  border-radius: 3px 20px 3px 20px;
+  background: rgb(25 17 39 / 94%);
+  box-shadow: 0 0 44px rgb(169 111 242 / 32%);
+  color: var(--ink-100);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.game-celebration p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.celebration-sparkles {
+  display: block;
+  color: var(--pink-300);
+  font-size: 20px;
+  animation: game-sparkle 900ms ease-in-out infinite alternate;
+}
+
+@keyframes game-sparkle {
+  from { opacity: 0.55; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1.08); }
+}
+
+.game-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 30px);
+  margin-top: 20px;
+  color: var(--ink-500);
+  font-size: 11px;
+}
+
+.game-progress-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 180ms ease;
+}
+
+.game-progress-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgb(198 169 255 / 54%);
+  border-radius: 50%;
+  background: rgb(198 169 255 / 8%);
+  transition: background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.game-progress-item.is-visited {
+  color: var(--ink-100);
+}
+
+.game-progress-item.is-visited .game-progress-dot {
+  border-color: var(--pink-300);
+  background: var(--violet-500);
+  box-shadow: 0 0 12px rgb(196 142 255 / 86%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-closeup-overlay,
+  .game-closeup-card {
+    transition-duration: 80ms;
+  }
+
+  .celebration-sparkles {
+    animation: none;
+  }
 }
