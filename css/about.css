@@ -168,7 +168,7 @@
 .about-sections {
   display: grid;
   gap: 18px;
-  scroll-margin-top: 28px;
+  scroll-margin-top: 118px;
 }
 
 .about-text-section {

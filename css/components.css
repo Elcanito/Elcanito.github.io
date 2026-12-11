@@ -8,6 +8,7 @@
 }
 
 .site-header {
+  z-index: 30;
   display: flex;
   min-height: 94px;
   align-items: center;
@@ -261,6 +262,7 @@
 
   .primary-navigation {
     position: absolute;
+    z-index: 31;
     top: calc(100% + 10px);
     right: 0;
     left: 0;

@@ -2,8 +2,21 @@
   const spaceArt = document.querySelector(".about-space-art");
   if (!spaceArt) return;
 
+  const skipGameLink = document.querySelector(".skip-game-link");
+  const aboutSections = document.querySelector("#about-sections");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frameId = 0;
+
+  if (skipGameLink && aboutSections) {
+    skipGameLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      aboutSections.scrollIntoView({
+        behavior: motionPreference.matches ? "auto" : "smooth",
+        block: "start",
+      });
+      history.replaceState(null, "", "#about-sections");
+    });
+  }
 
   function updateSpaceArt() {
     frameId = 0;
