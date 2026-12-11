@@ -1,0 +1,28 @@
+.contact-shell {
+  align-items: flex-start;
+}
+
+.contact-shell .page-intro {
+  border-top-color: rgb(168 124 255 / 58%);
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 27px;
+  color: var(--ink-300);
+  font-size: 12px;
+  text-decoration-color: rgb(200 189 216 / 38%);
+  text-underline-offset: 4px;
+  transition: color 180ms ease;
+}
+
+.back-link:hover {
+  color: var(--blue-300);
+}

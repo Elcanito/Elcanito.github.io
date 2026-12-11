@@ -1,0 +1,309 @@
+.site-header,
+.page-shell,
+.site-footer {
+  position: relative;
+  z-index: 1;
+  width: min(100% - var(--page-gutter) * 2, var(--content-width));
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  min-height: 94px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(218 197 255 / 12%);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-100);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wordmark-mark {
+  display: grid;
+  width: 34px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(198 169 255 / 48%);
+  border-radius: 50%;
+  background: rgb(168 124 255 / 11%);
+  color: var(--violet-300);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.primary-navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+}
+
+.primary-navigation > a:not(.github-link) {
+  position: relative;
+  padding-block: 10px;
+  color: var(--ink-300);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.primary-navigation > a:not(.github-link)::after {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--violet-500), var(--pink-300));
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.primary-navigation > a:hover,
+.primary-navigation > a[aria-current="page"] {
+  color: var(--ink-100);
+}
+
+.primary-navigation > a:hover::after,
+.primary-navigation > a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.github-link {
+  display: grid;
+  width: 38px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(198 169 255 / 30%);
+  border-radius: 50%;
+  color: var(--violet-300);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.github-link:hover {
+  border-color: var(--violet-300);
+  background: rgb(168 124 255 / 13%);
+  transform: translateY(-2px);
+}
+
+.github-link svg {
+  width: 17px;
+  fill: currentColor;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  border: 1px solid rgb(198 169 255 / 35%);
+  border-radius: 50%;
+  background: rgb(28 19 43 / 74%);
+  color: var(--ink-100);
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 15px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 180ms ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.page-shell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(58px, 11vh, 118px);
+}
+
+.glass-panel {
+  border: var(--panel-border);
+  background: var(--panel-fill);
+  box-shadow: var(--panel-glow);
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  backdrop-filter: blur(var(--panel-blur));
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--pink-300);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.page-intro {
+  width: min(100%, 780px);
+  padding: clamp(28px, 5vw, 54px);
+  border-radius: 5px 36px 5px 36px;
+}
+
+.page-intro h1 {
+  margin: 0 0 18px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  font-size: clamp(42px, 7vw, 78px);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+.page-intro h1 span {
+  color: var(--violet-300);
+}
+
+.page-intro p {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--ink-300);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  border-color: rgb(201 177 255 / 46%);
+  background: linear-gradient(110deg, rgb(134 91 205 / 32%), rgb(103 88 174 / 16%));
+  color: var(--ink-100);
+}
+
+.button-primary:hover {
+  border-color: var(--violet-300);
+  background: rgb(153 109 226 / 32%);
+}
+
+.button-quiet {
+  border-color: rgb(215 200 239 / 18%);
+  color: var(--ink-300);
+}
+
+.button-quiet:hover {
+  border-color: rgb(215 200 239 / 48%);
+  background: rgb(255 255 255 / 4%);
+  color: var(--ink-100);
+}
+
+.site-footer {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border-top: 1px solid rgb(218 197 255 / 12%);
+  color: var(--ink-500);
+  font-size: 11px;
+}
+
+.footer-signature span {
+  padding-inline: 5px;
+  color: var(--violet-300);
+}
+
+.footer-links {
+  display: flex;
+  gap: clamp(16px, 3vw, 30px);
+}
+
+.footer-links a {
+  color: var(--ink-300);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--pink-300);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    min-height: 76px;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .primary-navigation {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+    border: var(--panel-border);
+    border-radius: 5px 20px 5px 20px;
+    background: rgb(21 14 33 / 96%);
+    box-shadow: var(--panel-glow);
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+  }
+
+  .primary-navigation.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .primary-navigation > a:not(.github-link) {
+    padding: 13px 12px;
+  }
+
+  .primary-navigation > a:not(.github-link)::after {
+    display: none;
+  }
+
+  .github-link {
+    margin: 6px 0 2px 8px;
+  }
+
+  .site-footer {
+    min-height: 94px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-links {
+    gap: 18px;
+  }
+}

@@ -1,0 +1,7 @@
+.projects-shell {
+  align-items: flex-start;
+}
+
+.projects-shell .page-intro {
+  border-top-color: rgb(240 163 222 / 45%);
+}

@@ -1,0 +1,7 @@
+.about-shell {
+  align-items: flex-start;
+}
+
+.about-shell .page-intro {
+  border-top-color: rgb(157 202 255 / 45%);
+}
