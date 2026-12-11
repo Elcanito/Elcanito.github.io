@@ -56,7 +56,15 @@
         <h2 id="game-title">A space to explore</h2>
       </div>
       <div class="game-canvas-frame">
-        <canvas id="room-canvas" width="320" height="224" tabindex="0" aria-label="Pixel-art room. Use the arrow keys or W A S D to move."></canvas>
+        <canvas id="room-canvas" width="480" height="336" tabindex="0" aria-label="Pixel-art room. Press Play to begin."></canvas>
+        <div class="game-start-overlay" id="game-start-overlay">
+          <div class="game-start-panel glass-panel">
+            <p class="game-start-hint">WASD / arrows to move, E to interact</p>
+            <button class="button button-primary game-play-button" id="game-play" type="button">Play <span aria-hidden="true">▶</span></button>
+          </div>
+        </div>
+        <button class="button button-quiet game-exit-button" id="game-exit" type="button" hidden>Exit game <span aria-hidden="true">×</span></button>
+        <a class="button button-quiet skip-game-link" href="#about-sections">Skip the game, just read <span aria-hidden="true">↓</span></a>
       </div>
       <div class="game-controls" role="group" aria-label="Room movement controls">
         <button class="game-direction game-up" type="button" data-direction="up" aria-label="Move up">↑</button>
@@ -64,7 +72,6 @@
         <button class="game-direction game-down" type="button" data-direction="down" aria-label="Move down">↓</button>
         <button class="game-direction game-right" type="button" data-direction="right" aria-label="Move right">→</button>
       </div>
-      <a class="button button-quiet skip-game-link" href="#about-sections">Skip the game, just read <span aria-hidden="true">↓</span></a>
     </section>
 
     <div class="about-sections" id="about-sections" aria-label="About Eljan Hasanli">
