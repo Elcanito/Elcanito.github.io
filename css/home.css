@@ -412,3 +412,12 @@
     will-change: auto;
   }
 }
+.profile-photo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c084fc;
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.6);
+  margin-bottom: 16px;
+}
