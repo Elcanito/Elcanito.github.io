@@ -42,32 +42,32 @@
       <p>[WRITE: brief introduction to my projects]</p>
     </header>
     <div class="projects-grid" aria-label="Selected projects">
-      <button class="project-card" type="button" aria-haspopup="dialog" data-title="Project 1" data-tag="Course project" data-description="[WRITE: longer description for Project 1.]">
-        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""></span>
+      <button class="project-card" type="button" aria-haspopup="dialog" data-project="project1" data-title="Project 1" data-tag="Course project" data-description="[WRITE: longer description for Project 1.]">
+        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""><span class="project-play-icon" aria-hidden="true">▶</span></span>
         <span class="project-card-copy">
           <span class="project-card-top"><span class="project-planet" aria-hidden="true"></span><span class="project-tag">Course project</span></span>
           <span class="project-title">Project 1</span>
           <span class="project-summary">[WRITE: short description for Project 1.]</span>
         </span>
       </button>
-      <button class="project-card" type="button" aria-haspopup="dialog" data-title="Hour of Code" data-tag="Hour of Code" data-description="[WRITE: longer description for my Hour of Code project.]">
-        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""></span>
+      <button class="project-card" type="button" aria-haspopup="dialog" data-project="hourofcode" data-title="Hour of Code" data-tag="Hour of Code" data-description="[WRITE: longer description for my Hour of Code project.]">
+        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""><span class="project-play-icon" aria-hidden="true">▶</span></span>
         <span class="project-card-copy">
           <span class="project-card-top"><span class="project-planet" aria-hidden="true"></span><span class="project-tag">Hour of Code</span></span>
           <span class="project-title">Project 2</span>
           <span class="project-summary">[WRITE: short description for my Hour of Code project.]</span>
         </span>
       </button>
-      <button class="project-card" type="button" aria-haspopup="dialog" data-title="Robotics" data-tag="Robotics" data-description="[WRITE: longer description for my robotics project.]">
-        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""></span>
+      <button class="project-card" type="button" aria-haspopup="dialog" data-project="robotics" data-title="Robotics" data-tag="Robotics" data-description="[WRITE: longer description for my robotics project.]">
+        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""><span class="project-play-icon" aria-hidden="true">▶</span></span>
         <span class="project-card-copy">
           <span class="project-card-top"><span class="project-planet" aria-hidden="true"></span><span class="project-tag">Robotics</span></span>
           <span class="project-title">Project 3</span>
           <span class="project-summary">[WRITE: short description for my robotics project.]</span>
         </span>
       </button>
-      <button class="project-card" type="button" aria-haspopup="dialog" data-title="Persuasive Nokia video" data-tag="Persuasive video" data-description="[WRITE: longer description for my persuasive Nokia video.]" data-video-id="[YOUTUBE_ID]">
-        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""></span>
+      <button class="project-card" type="button" aria-haspopup="dialog" data-project="nokia" data-title="Persuasive Nokia video" data-tag="Persuasive video" data-description="[WRITE: longer description for my persuasive Nokia video.]">
+        <span class="project-image"><img src="assets/img/project-placeholder.svg" alt=""><span class="project-play-icon" aria-hidden="true">▶</span></span>
         <span class="project-card-copy">
           <span class="project-card-top"><span class="project-planet" aria-hidden="true"></span><span class="project-tag">Persuasive video</span></span>
           <span class="project-title">Nokia video</span>
@@ -80,14 +80,15 @@
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title" aria-describedby="project-dialog-description">
     <div class="project-dialog-content">
       <button class="project-dialog-close" type="button" aria-label="Close project details">×</button>
-      <div class="project-dialog-image"><img src="assets/img/project-placeholder.svg" alt="" id="project-dialog-image"></div>
+      <div class="project-dialog-image" id="project-dialog-media">
+        <img src="assets/img/project-placeholder.svg" alt="" id="project-dialog-image">
+        <iframe id="project-dialog-player" title="Project video player" src="" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+      </div>
       <div class="project-dialog-copy">
         <p class="eyebrow" id="project-dialog-tag"></p>
         <h2 id="project-dialog-title"></h2>
         <p id="project-dialog-description"></p>
-      </div>
-      <div class="project-dialog-video" id="project-dialog-video" hidden>
-        <iframe title="Persuasive Nokia video" src="" allow="encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a class="project-watch-link" id="project-watch-link" href="" target="_blank" rel="noopener noreferrer" hidden>Watch on YouTube <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </dialog>
