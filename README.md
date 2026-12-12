@@ -65,7 +65,7 @@ The room, black-hole visuals, and project preview illustration are original work
 Replace every bracketed or sample value below before considering the portfolio finished:
 
 - Home and About introductions: `[WRITE: short intro about me]`; footer year: `[YEAR]`.
-- Instagram URL: `https://www.instagram.com/your-username/`; YouTube URL: `https://www.youtube.com/@your-channel`.
+- Instagram URL: `https://www.instagram.com/just_eljan`; YouTube URL: `https://youtube.com/@elcanhesenli28`.
 - About text: `[WRITE: a full section about who I am.]`; `[WRITE: studies, skills, and robotics championships. Add only accurate teams, dates, and achievements.]`; `[WRITE: my football career and experiences with piano and singing.]`; `[WRITE: what drives me, including aerospace, physics, black holes, The Theory of Everything, and future goals.]`.
 - Room close-ups: `[WRITE: short text for who I am.]`; `[WRITE: short text for background and abilities.]`; `[WRITE: short text for the piano.]`; `[WRITE: short text for the football.]`; `[WRITE: short text for what drives me.]`.
 - Projects introduction: `[WRITE: brief introduction to my projects]`.
