@@ -1,8 +1,8 @@
 const PROJECT_VIDEOS = {
-  project1: "PASTE_LINK_FOR_PROJECT_1",
-  hourofcode: "PASTE_LINK_FOR_HOUR_OF_CODE",
-  robotics: "PASTE_LINK_FOR_ROBOTICS",
-  nokia: "PASTE_LINK_FOR_NOKIA_VIDEO",
+  project1: "https://youtu.be/fyolwTJOg7M?si=7-XY13XafUcpK7Us",
+  hourofcode: "https://youtu.be/rWBHDwbLexE?si=jHuq5VAyayjosrYI",
+  robotics: "https://youtu.be/dhIV0F_9yXU?si=Gtqjs_cgyHCjOXgi",
+  nokia: "https://youtu.be/s8dvT-t9bIg",
 };
 
 (() => {
