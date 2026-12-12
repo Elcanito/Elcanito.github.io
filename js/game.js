@@ -95,7 +95,7 @@
       part: "drive",
       title: "What drives me",
       label: "PART 4 / WHAT DRIVES ME",
-      text: "I was always interested in the mysteries of the universe. I will build better robots and use them for aerospace engineering.",
+      text: "Have you ever thought about how to know the whole world? I did, and I will search the world and understand the meaning of living.",
       type: "telescope",
       x: 286,
       y: 140,
