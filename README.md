@@ -1,11 +1,11 @@
-# EljanHasanli.github.io
+# Elcanito.github.io
 
 Personal portfolio website for Eljan Hasanli's SITE 1101 (Principles of Information Systems) individual project. The site is a static, purple space-themed portfolio built with HTML, CSS, and vanilla JavaScript. It has no framework, dependencies, or build step.
 
 ## Pages
 
 - `index.html` - Home hero, animated black hole, and scroll-driven navigation.
-- `about.html` - Placeholder biography, pixel-art room game, and full text sections.
+- `about.html` - Biography, pixel-art room game, and full text sections.
 - `projects.html` - Project cards with accessible detail dialogs.
 - `contact.html` - Social links and a return-home link.
 
@@ -60,20 +60,8 @@ The repository is published from the `main` branch at the repository root using 
 
 The room, black-hole visuals, and project preview illustration are original work made for this site. The player character is provided by the owner at `assets/img/player.png`. Fonts are served by Google Fonts; the GitHub icon links to the project repository. No third-party game artwork is used.
 
-## Owner Fill-Ins
+## Still To Do
 
-Replace every bracketed or sample value below before considering the portfolio finished:
-
-- Home and About introductions: `[WRITE: short intro about me]`; footer year: `[YEAR]`.
-- Instagram URL: `https://www.instagram.com/just_eljan`; YouTube URL: `https://youtube.com/@elcanhesenli28`.
-- About text: `[WRITE: a full section about who I am.]`; `[WRITE: studies, skills, and robotics championships. Add only accurate teams, dates, and achievements.]`; `[WRITE: my football career and experiences with piano and singing.]`; `[WRITE: what drives me, including aerospace, physics, black holes, The Theory of Everything, and future goals.]`.
-- Room close-ups: `[WRITE: short text for who I am.]`; `[WRITE: short text for background and abilities.]`; `[WRITE: short text for the piano.]`; `[WRITE: short text for the football.]`; `[WRITE: short text for what drives me.]`.
-- Projects introduction: `[WRITE: brief introduction to my projects]`.
-- Project 1 summary/details: `[WRITE: short description for Project 1.]` and `[WRITE: longer description for Project 1.]`.
-- Hour of Code summary/details: `[WRITE: short description for my Hour of Code project.]` and `[WRITE: longer description for my Hour of Code project.]`.
-- Robotics summary/details: `[WRITE: short description for my robotics project.]` and `[WRITE: longer description for my robotics project.]`.
-- Nokia video summary/details: `[WRITE: short description for my persuasive Nokia video.]` and `[WRITE: longer description for my persuasive Nokia video.]`; replace `[YOUTUBE_ID]` with the video ID.
-- Contact sentence: `[WRITE: short contact sentence]`.
-- Replace `assets/img/project-placeholder.svg` with suitable project images when ready.
+- Replace `assets/img/project-placeholder.svg` with project photos or screenshots (project cards with a video show its YouTube thumbnail).
 
 No email address is included on the site.

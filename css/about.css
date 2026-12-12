@@ -248,7 +248,7 @@
   font-weight: 600;
 }
 
-.about-text-section > p:last-child {
+.about-text-section > p:not(.section-number) {
   max-width: 66ch;
   margin: 0;
   color: var(--ink-300);
@@ -547,5 +547,17 @@
 
   .celebration-sparkles {
     animation: none;
+  }
+}
+.about-text-section > p:not(.section-number):not(:last-child) {
+  margin-bottom: 8px;
+}
+
+/* Phones: the game frame is too short for the close-up, so show it full screen */
+@media (max-width: 720px) {
+  .game-closeup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
   }
 }
